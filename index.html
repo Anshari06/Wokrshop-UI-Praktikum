@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Modul 3 JS Form</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      animation: slideInUp 0.6s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card-title h2 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .card-title p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail {
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background-color: #f9f9f9;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #output {
+      min-height: 100px;
+      padding: 20px;
+      background-color: #f0f4ff;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    #output:empty::before {
+      content: "Data hasil input akan ditampilkan di sini...";
+      color: #999;
+      font-style: italic;
+    }
+
+    #output h3 {
+      color: #667eea;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    #output p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    #output strong {
+      color: #764ba2;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+        margin: 20px auto;
+      }
+
+      .card-title h2 {
+        font-size: 24px;
+      }
+
+      button {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+    }
+  </style>
+  <body>
+    <div class="container">
+      <div class="card-title">
+        <h2>Form Ga Tau</h2>
+        <p>Silakan isi form di bawah ini:</p>
+      </div>
+      <form action="#" id="contactForm">
+        <div class="input-group">
+          <span class="detail">Nama:</span>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="input-group">
+          <span class="detail">Email:</span>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="input-group">
+          <span class="detail">Pesan:</span>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit">Kirim</button>
+      </form>
+    </div>
+
+    <div class="container">
+      <h2>Hasil Input:</h2>
+      <div id="output"></div>
+    </div>
+    <script>
+        const form = document.getElementById('contactForm');
+        const output = document.getElementById('output');
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            output.innerHTML = `
+                <h3>Detail Kontak:</h3>
+                <p><strong>Nama:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Pesan:</strong> ${message}</p>
+            `;
+        });
+    </script>
+  </body>
+</html>
