@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mykonos Perfume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --color-light: #f4f4f4;
+      --color-black: #0d0d0d;
+      --color-white: #ffffff;
+      --color-gold: #b79d64;
+      --color-gold-soft: #dccdab;
+      --section-padding: 88px;
+      --container-width: 1180px;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--color-white);
+      color: var(--color-black);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container-width), 92vw);
+      margin: 0 auto;
+    }
+
+    .section-inner {
+      width: min(var(--container-width), 92vw);
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 18px;
+      font-weight: 500;
+      padding: 16px 28px;
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-dark {
+      background: #000;
+      color: #fff;
+    }
+
+    .btn-outline {
+      border-color: #fff;
+      color: #fff;
+      background: transparent;
+    }
+
+    .btn-gold {
+      background: var(--color-gold);
+      color: #fff;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(244, 182, 47, 0.5);
+      padding: 10px 24px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: clamp(620px, 88vh, 780px);
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.5)),
+        url("uts_img/Background.png");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding-top: 84px;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 14px 0;
+      z-index: 5;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .nav-links a,
+    .signup {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .signup:hover {
+      opacity: 0.82;
+      transform: translateY(-1px);
+    }
+
+    .signup {
+      border: 1px solid #fff;
+      color: #fff;
+      border-radius: 6px;
+      padding: 9px 22px;
+      font-size: 15px;
+    }
+
+    .hero-gallery {
+      position: absolute;
+      inset: 92px 0 auto;
+      pointer-events: none;
+    }
+
+    .float-img {
+      position: absolute;
+      object-fit: cover;
+      box-shadow: none;
+      border-radius: 18px;
+    }
+
+    .img-left-a {
+      width: 220px;
+      left: 4.5%;
+      top: 34px;
+      transform: rotate(-14deg);
+    }
+
+    .img-left-b {
+      width: 210px;
+      left: 1.8%;
+      top: 168px;
+    }
+
+    .img-right-a {
+      width: 205px;
+      right: 5%;
+      top: 18px;
+      transform: rotate(13deg);
+    }
+
+    .img-right-b {
+      width: 210px;
+      right: 2.2%;
+      top: 188px;
+    }
+
+    .hero-card {
+      width: min(780px, 92vw);
+      margin: 36px auto 0;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 20px;
+      text-align: center;
+      padding: 30px 28px;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-card h1 {
+      font-family: "Roboto", sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      color: #fff;
+      font-weight: 500;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .hero-card p {
+      width: min(520px, 100%);
+      margin: 0 auto 28px;
+      color: #fff;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    section {
+      padding: calc(var(--section-padding) - 4px) 0;
+    }
+
+    .testimonial {
+      background: linear-gradient(0deg, #dccdab 0%, #f2f2f2 34%, #f2f2f2 61%, #a0bed8 100%);
+    }
+
+    .testimonial .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .testimonial .grid > img,
+    .best-seller .grid > img,
+    .featured .grid > img {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      object-fit: cover;
+    }
+
+    .quote {
+      text-align: center;
+    }
+
+    .quote p {
+      font-style: italic;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 160px;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+      object-fit: cover;
+    }
+
+    .quote h3 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .best-seller {
+      background: linear-gradient(135deg, #605339 0%, #000 66%);
+      color: #fff;
+    }
+
+    .best-seller .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .tag {
+      color: var(--color-gold);
+      font-size: 28px;
+      text-shadow: 0 0 15px rgba(183, 157, 100, 0.8);
+      margin-bottom: 10px;
+      font-family: "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .best-seller h2 {
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .best-seller p {
+      max-width: 520px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .best-seller .small {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .products {
+      background: #f2f2f2;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 52px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(26px, 3.5vw, 34px);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .section-title p {
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 16px;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-info h4 {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .product-info a {
+      font-size: 13px;
+      color: #1f1f1f;
+    }
+
+    .featured {
+      background: linear-gradient(225deg, #a77753 0%, #272727 70%);
+      color: #fff;
+    }
+
+    .featured .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .featured h3 {
+      font-size: 26px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .featured p {
+      font-size: 17px;
+      line-height: 1.55;
+      margin-bottom: 28px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .offer {
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.46)),
+        url("uts_img/city.png");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .offer .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .offer h2 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin-bottom: 18px;
+    }
+
+    .offer p {
+      font-size: 18px;
+      line-height: 1.42;
+      text-align: justify;
+    }
+
+    .offer-card {
+      border: 1px solid #fff;
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(2px);
+    }
+
+    .offer-card h4 {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .offer-card form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .offer-card input,
+    .offer-card button {
+      width: 100%;
+      height: 60px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 0 18px;
+    }
+
+    .offer-card input {
+      color: #111;
+    }
+
+    .offer-card button {
+      background: #000;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer {
+      background: #000;
+      color: #fff;
+      padding: 76px 0 28px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 70px;
+      font-family: "Roboto", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .footer-brand {
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .social {
+      width: 40px;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      border: 1px solid #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .social:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      font-size: 13px;
+      font-family: "Roboto", sans-serif;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 1100px) {
+      .testimonial .grid > img,
+      .best-seller .grid > img,
+      .featured .grid > img {
+        max-width: 440px;
+      }
+
+      .best-seller .grid,
+      .featured .grid,
+      .offer .grid,
+      .testimonial .grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .best-seller p,
+      .offer p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .tag {
+        text-align: center;
+      }
+
+      .btn-gold {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --section-padding: 64px;
+      }
+
+      .hero {
+        min-height: 700px;
+      }
+
+      .hero-gallery {
+        display: none;
+      }
+
+      .nav-right {
+        gap: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .offer p {
+        font-size: 16px;
+      }
+
+      .offer-card h4 {
+        font-size: 20px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 14px;
+      }
+
+      .offer-card {
+        padding: 20px;
+      }
+
+      .hero-card {
+        padding: 24px 20px;
+      }
+
+      .hero-card p {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --section-padding: 52px;
+      }
+
+      .hero {
+        min-height: 620px;
+        padding-top: 72px;
+      }
+
+      .hero-card {
+        width: min(100%, 92vw);
+        margin-top: 18px;
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-card h1 {
+        font-size: 26px;
+        margin-bottom: 14px;
+      }
+
+      .hero-card p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .signup {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .testimonial .grid,
+      .best-seller .grid,
+      .featured .grid,
+      .offer .grid {
+        gap: 24px;
+      }
+
+      .testimonial .grid > img,
+      .best-seller .grid > img,
+      .featured .grid > img {
+        max-width: 320px;
+      }
+
+      .quote p {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .quote h3 {
+        font-size: 18px;
+      }
+
+      .tag {
+        font-size: 22px;
+      }
+
+      .best-seller h2 {
+        font-size: 28px;
+      }
+
+      .best-seller p,
+      .featured p,
+      .offer p {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .section-title h2 {
+        font-size: 24px;
+      }
+
+      .section-title p {
+        font-size: 13px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .product-card img {
+        aspect-ratio: 16 / 13;
+      }
+
+      .product-info {
+        min-height: auto;
+        padding: 14px;
+      }
+
+      .product-info h4 {
+        font-size: 16px;
+      }
+
+      .featured h3,
+      .offer h2 {
+        font-size: 24px;
+      }
+
+      .offer-card {
+        padding: 18px;
+      }
+
+      .offer-card h4 {
+        font-size: 18px;
+        margin-bottom: 18px;
+      }
+
+      .offer-card input,
+      .offer-card button {
+        height: 52px;
+        font-size: 14px;
+      }
+
+      .socials {
+        gap: 14px;
+      }
+
+      .social {
+        width: 36px;
+        font-size: 16px;
+      }
+
+      .signup {
+        padding: 8px 14px;
+        font-size: 15px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-content: center;
+        display: grid;
+        gap: 10px;
+      }
+
+      .testimonial .grid > img,
+      .best-seller .grid > img,
+      .featured .grid > img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="container">
+        <a href="#" class="brand">Mykonos</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#">Link 1</a>
+            <a href="#">Link 2</a>
+            <a href="#">Link 3</a>
+            <a href="#">Link 4</a>
+          </div>
+          <a href="#" class="signup">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-gallery" aria-hidden="true">
+      <img class="float-img img-left-a" src="uts_img/image%201.png" alt="">
+      <img class="float-img img-left-b" src="uts_img/image%202.png" alt="">
+      <img class="float-img img-right-a" src="uts_img/image%203.png" alt="">
+      <img class="float-img img-right-b" src="uts_img/image%204.png" alt="">
+    </div>
+
+    <div class="container">
+      <div class="hero-card">
+        <h1>Get's Your Best Parfume</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a href="#" class="btn btn-dark">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="testimonial">
+    <div class="container grid">
+      <img src="uts_img/Change%20this%20image%20to%20be%20in%20the%20sand%20and%20ocean%201.png" alt="Mykonos perfume bottle">
+      <div class="quote">
+        <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
+        <img class="avatar" src="uts_img/Media%20Person.png" alt="Esther Howard">
+        <h3>Esther Howard</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="best-seller">
+    <div class="container grid">
+      <div>
+        <div class="tag">Best Seller</div>
+        <h2>Monaco Royale</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a href="#" class="btn btn-gold">More Info</a>
+      </div>
+      <img src="uts_img/monaco%20royale.png" alt="Monaco Royale perfume">
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="container">
+      <div class="section-title">
+        <h2>Choose Your Scent</h2>
+        <p>"Scopri la tua fragranza distintiva che affascina il cuore e trasuda fiducia in te stesso."</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="uts_img/image%201.png" alt="Mykonos California Blue">
+          <div class="product-info">
+            <h4>Mykonos California - Blue</h4>
+            <a href="#">See More &#8250;</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="uts_img/monaco%20royale.png" alt="Mykonos Monaco Royale">
+          <div class="product-info">
+            <h4>Mykonos Monaco Royale</h4>
+            <a href="#">See More &#8250;</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="uts_img/inception.png" alt="Mykonos Inception">
+          <div class="product-info">
+            <h4>Mykonos Inception</h4>
+            <a href="#">See More &#8250;</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="uts_img/Senja.png" alt="Mykonos Senja">
+          <div class="product-info">
+            <h4>Mykonos Senja</h4>
+            <a href="#">See More &#8250;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container grid">
+      <img src="uts_img/Senja.png" alt="Mykonos Senja bottle">
+      <div>
+        <h3>Mykonos Senja</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a href="#" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="container grid">
+      <div>
+        <h2>Let Us Give You An Offer</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      </div>
+      <div class="offer-card">
+        <h4>Let's us know your email</h4>
+        <form>
+          <input type="text" name="name" placeholder="name" aria-label="Name">
+          <input type="email" name="email" placeholder="email" aria-label="Email">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <span>Product</span>
+        <span>Features</span>
+        <span>Resources</span>
+        <span>About   Blog   Support</span>
+      </div>
+
+      <div class="footer-brand">Mykonos</div>
+
+      <div class="socials" aria-label="Social media links">
+        <a href="#" class="social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="mailto:hello@mykonos.com" class="social" aria-label="Gmail"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#" class="social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2010 - 2020</span>
+        <span>Privacy - Terms</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
